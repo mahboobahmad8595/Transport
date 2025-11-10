@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Athar Transport | Oil Entry Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #007bff, #00bcd4, #4dd0e1);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 0 10px;
+      animation: bgMove 10s infinite alternate ease-in-out;
+    }
+    @keyframes bgMove { from { background-position: left; } to { background-position: right; } }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 480px;
+      padding: 25px 30px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(0,0,0,0.3); }
+
+    .topbar {
+      display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;
+    }
+    .small { font-size:0.9em; color:#555; }
+    .logout-btn { background: transparent; color: #007bff; border: 1px solid #007bff; padding:8px 10px; border-radius:8px; cursor:pointer; }
+    .logout-btn:hover { background:#007bff; color:#fff; }
+
+    h1 { font-size: 1.5em; color: #007bff; margin: 6px 0; }
+    h1 span { color: #00bcd4; font-weight: bold; }
+    h3 { color: #666; margin-bottom: 15px; font-weight: normal; font-size: 0.95em; }
+
+    input, select, button {
+      width: 100%;
+      padding: 11px 13px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.25s ease;
+      outline: none;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus { border-color: #007bff; box-shadow: 0 0 6px rgba(0,123,255,0.5); }
+    input[readonly] { background: #f4f4f4; font-weight: bold; color: #333; }
+
+    button {
+      background: linear-gradient(90deg, #007bff, #00bcd4);
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      margin-top: 18px;
+      transition: all 0.3s ease;
+    }
+    button:hover { background: linear-gradient(90deg, #0063cc, #0099aa); transform: scale(1.03); }
+    button:active { transform: scale(0.97); }
+
+    .success-message, .error-message {
+      display: none;
+      margin-top: 15px;
+      font-weight: bold;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 14px;
+    }
+    .success-message { background: #d4edda; color: #155724; }
+    .error-message { background: #f8d7da; color: #721c24; }
+
+    .footer { margin-top: 15px; color: #333; font-size: 0.85em; font-weight: bold; letter-spacing: 0.4px; }
+    .footer span { color: #007bff; }
+
+    @media (max-width: 480px) {
+      .card { padding: 20px; border-radius: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="topbar">
+      <div class="small">Logged in as <strong>Athar</strong></div>
+      <button id="logout" class="logout-btn">Logout</button>
+    </div>
+
+    <h1><span>Athar</span> Transport</h1>
+    <h3>Oil Entry Form</h3>
+
+    <form id="oilForm" autocomplete="off">
+      <input type="text" name="mmo" placeholder="Mmo No" required />
+      <input type="text" name="drum" placeholder="Drum No" required />
+      <input type="date" name="oilDate" required />
+
+      <input list="vehicleList" name="vehicle" id="vehicleInput" placeholder="Vehicle No" required />
+      <datalist id="vehicleList">
+        <option value="085-TML">
+        <option value="348-SPA">
+        <option value="365-TLT">
+        <option value="494-TLD">
+        <option value="409-TLB">
+        <option value="695-TLP">
+        <option value="766-TLB">
+        <option value="793-TLL">
+        <option value="826-TLG">
+        <option value="930-TLT">
+        <option value="948-TMK">
+        <option value="998-TLH">
+        <option value="2134-JU">
+        <option value="3606-JU">
+        <option value="3820-LES">
+        <option value="7617-JU">
+        <option value="7884-JU">
+        <option value="9394-JU">
+        <option value="9895-JU">
+        <option value="9057-JV">
+      </datalist>
+
+      <input type="number" name="litre" placeholder="Litre" required />
+      <input type="text" name="owner" id="ownerInput" placeholder="Owner" readonly required />
+
+      <button type="submit">Submit</button>
+
+      <div class="success-message" id="successMsg">✅ Data successfully sent!</div>
+      <div class="error-message" id="errorMsg">❌ Error sending data!</div>
+    </form>
+
+    <div class="footer">© <span>Athar Transport</span> | Smart Oil System</div>
+  </div>
+
+  <script>
+    // Protect this page: if not logged in, redirect to index.html
+    if (sessionStorage.getItem('athar_logged') !== '1') {
+      // Not logged in — send to login
+      window.location.href = 'index.html';
+    }
+
+    // logout button
+    document.getElementById('logout').addEventListener('click', function() {
+      sessionStorage.removeItem('athar_logged');
+      window.location.href = 'index.html';
+    });
+
+    // vehicle -> owner mapping (same as you provided)
+    const vehicleOwners = {
+      "085-TML": "Sabir", "695-TLP": "Sabir", "766-TLB": "Sabir", "930-TLT": "Sabir",
+      "2134-JU": "Sabir", "7617-JU": "Sabir", "7884-JU": "Sabir", "9394-JU": "Sabir",
+      "9895-JU": "Sabir", "9057-JV": "Sabir",
+      "365-TLT": "Tahir", "998-TLH": "Tahir", "3606-JU": "Tahir",
+      "348-SPA": "Faisal", "948-TMK": "Faisal", "3820-LES": "Faisal",
+      "494-TLD": "Athar", "409-TLB": "Athar", "793-TLL": "Athar", "826-TLG": "Athar"
+    };
+
+    const vehicleInput = document.getElementById("vehicleInput");
+    const ownerInput = document.getElementById("ownerInput");
+    const successMsg = document.getElementById("successMsg");
+    const errorMsg = document.getElementById("errorMsg");
+
+    vehicleInput.addEventListener("input", () => {
+      const vehicle = (vehicleInput.value || '').trim().toUpperCase();
+      ownerInput.value = vehicleOwners[vehicle] || "";
+    });
+
+    const scriptURL = "https://script.google.com/macros/s/AKfycby-HAs6LcFowPVBPsuTD7V-IQAxbrqjd1JutPfjNRkm0xXaLcG8D3PIxhX9hERs14Ix/exec";
+
+    document.getElementById('oilForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      successMsg.style.display = "none";
+      errorMsg.style.display = "none";
+
+      const formData = Object.fromEntries(new FormData(e.target).entries());
+
+      // Ensure owner filled (protect against manual bypass)
+      if (!formData.owner) {
+        errorMsg.textContent = "Owner not detected for this vehicle — choose a valid vehicle.";
+        errorMsg.style.display = "block";
+        setTimeout(() => errorMsg.style.display = "none", 3000);
+        return;
+      }
+
+      // send data to script (keeps same behavior as original)
+      fetch(scriptURL, {
+        method: 'POST',
+        body: JSON.stringify(formData)
+      })
+      .then(res => {
+        successMsg.style.display = "block";
+        e.target.reset();
+        ownerInput.value = "";
+        setTimeout(() => successMsg.style.display = "none", 3000);
+      })
+      .catch(err => {
+        errorMsg.textContent = "❌ Error sending data!";
+        errorMsg.style.display = "block";
+        setTimeout(() => errorMsg.style.display = "none", 3000);
+      });
+    });
+  </script>
+</body>
+</html>

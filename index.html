@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Athar Transport | Admin Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #007bff, #00bcd4, #4dd0e1);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 0 10px;
+      animation: bgMove 10s infinite alternate ease-in-out;
+    }
+    @keyframes bgMove { from { background-position: left; } to { background-position: right; } }
+
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 400px;
+      padding: 25px 30px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(0,0,0,0.3); }
+
+    h1 { font-size: 1.7em; color: #007bff; margin-bottom: 5px; }
+    h1 span { color: #00bcd4; font-weight: bold; }
+    h3 { color: #666; margin-bottom: 15px; font-weight: normal; font-size: 0.95em; }
+
+    input, button {
+      width: 100%;
+      padding: 11px 13px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.25s ease;
+      outline: none;
+      box-sizing: border-box;
+    }
+    input:focus { border-color: #007bff; box-shadow: 0 0 6px rgba(0,123,255,0.5); }
+
+    button {
+      background: linear-gradient(90deg, #007bff, #00bcd4);
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      margin-top: 18px;
+      transition: all 0.3s ease;
+    }
+    button:hover { background: linear-gradient(90deg, #0063cc, #0099aa); transform: scale(1.03); }
+    button:active { transform: scale(0.97); }
+
+    .error-message {
+      display: none;
+      margin-top: 15px;
+      font-weight: bold;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 14px;
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .footer { margin-top: 15px; color: #333; font-size: 0.85em; font-weight: bold; letter-spacing: 0.4px; }
+    .footer span { color: #007bff; }
+
+    @media (max-width: 480px) {
+      .card { padding: 20px; border-radius: 15px; }
+      h1 { font-size: 1.5em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1><span>Athar</span> Transport</h1>
+    <h3>Admin Login</h3>
+
+    <form id="loginForm" autocomplete="on">
+      <input type="text" id="adminName" placeholder="Admin name" required autocomplete="username" />
+      <input type="password" id="adminPass" placeholder="Password" required autocomplete="current-password" />
+      <button type="submit">Login</button>
+      <div class="error-message" id="loginErr">Invalid admin name or password.</div>
+    </form>
+
+    <div class="footer">© <span>Athar Transport</span> | Smart Oil System</div>
+  </div>
+
+  <script>
+    // Client-side credentials (kept same as your original single-file app)
+    const ADMIN_NAME = "atharkhan";
+    const ADMIN_PASS = "khanathar";
+
+    const loginForm = document.getElementById('loginForm');
+    const adminName = document.getElementById('adminName');
+    const adminPass = document.getElementById('adminPass');
+    const loginErr = document.getElementById('loginErr');
+
+    // If user already logged in, go straight to form.html
+    if (sessionStorage.getItem('athar_logged') === '1') {
+      window.location.href = 'form.html';
+    }
+
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      loginErr.style.display = 'none';
+      const name = adminName.value.trim();
+      const pass = adminPass.value;
+
+      if (name === ADMIN_NAME && pass === ADMIN_PASS) {
+        // set session flag and redirect to form page
+        sessionStorage.setItem('athar_logged', '1');
+        // clear inputs for security
+        adminName.value = '';
+        adminPass.value = '';
+        // redirect
+        window.location.href = 'form.html';
+      } else {
+        loginErr.style.display = 'block';
+        setTimeout(() => loginErr.style.display = 'none', 3000);
+      }
+    });
+  </script>
+</body>
+</html>
